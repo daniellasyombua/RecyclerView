@@ -1,16 +1,20 @@
 package com.daniella.recyclerviews
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 
+//Activity Context - environmental variable that tells us which screen is currently open(Activity that is currently open). Activity context comes from AppCompactActivity(A class called Context is the parent). It is used to access resources. Is alive only when the activity is alive
+// Global app context - to access databases
+//
+class PostsRvAdapter(val context: Context, val posts: List<Post>) : RecyclerView.Adapter<PostsViewHolder>() {
 
-class PostsRvAdapter(val posts: List<Post>) : RecyclerView.Adapter<PostsViewHolder>() {
-
-    @SuppressLint("SuspiciousIndentation")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostsViewHolder {
 //Inflate from .xml
         val itemView = LayoutInflater.from(parent.context)
@@ -29,12 +33,20 @@ class PostsRvAdapter(val posts: List<Post>) : RecyclerView.Adapter<PostsViewHold
 
         holder.tvTitle.text = currentPost.title
         holder.tvBody.text = currentPost.body
-        holder.tvUserId.text = "User ID: ${currentPost.userId}"
-
+//        holder.tvUserId.text = "User ID: ${currentPost.userId}"
 //        or
-//        holder.tvUserId.text = currentPost.userId.toString()
+        holder.tvUserId.text = currentPost.userId.toString()
+        holder.cvPost.setOnClickListener {
+            val intent = Intent(context,ViewPostActivity::class.java)
+
+//            Passing id(currentPost.id) to be able to fetch a post and its comment
+//           intent.putExtra- Allows us to pass data between activities(small data not objects). Takes in key and value.
+            intent.putExtra("POST_ID", currentPost.id)
+            context.startActivity(intent)
+        }
 
     }
+
 }
 
 
@@ -42,4 +54,6 @@ class PostsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     val tvTitle = itemView.findViewById<TextView>(R.id.tvTitle)
     val tvBody = itemView.findViewById<TextView>(R.id.tvBody)
     val tvUserId = itemView.findViewById<TextView>(R.id.tvUserId)
+//    Casting the cardView
+    val cvPost = itemView.findViewById<CardView>(R.id.cvPost)
 }

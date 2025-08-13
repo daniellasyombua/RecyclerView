@@ -3,8 +3,6 @@ package com.daniella.recyclerviews
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-//Converter factory - Translates the json files to Kotlin objects
-
 object ApiClient {
     val retrofit = Retrofit.Builder()
         .baseUrl("https://jsonplaceholder.typicode.com")
@@ -15,4 +13,3 @@ object ApiClient {
         return retrofit.create(apiInterface)
     }
 }
-

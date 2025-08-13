@@ -37,7 +37,7 @@ class PostActivity : AppCompatActivity() {
     }
 
     fun displayPosts(postList: List<Post>){
-        val postsAdapter = PostsRvAdapter(postList)
+        val postsAdapter = PostsRvAdapter(this,postList)
         rvPost.adapter = postsAdapter
     }
 
